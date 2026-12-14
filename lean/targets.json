@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "160b9d8a924d33b693e33d76a12336456ece2aa824e0aeab99c11d2683fc11fe",
       "source": {
-        "revision": "717048f595ae36b1d3e178f1171d9a1a453ebe85",
+        "revision": "987557435fd6453f0bd3771f058a25ef1bff8ec5",
         "path": "README.md",
-        "sha256": "d949b600c1675d45a51294ce3cfaba782dbddd9d72d1c340c19532047f2b84db",
+        "sha256": "800b11190cc245b9de632249d6d0256e08c716efd97b1af9e31ffac3ef6e5cf0",
         "authors": [
           "Sarvadaman Chowla"
         ],

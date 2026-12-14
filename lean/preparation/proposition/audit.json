@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "t = 1 使各分母为零，故严格排除。1 < t < 2 的有理数仍在范围内，题面没有最小整数底数条件。",
+      "clause": "rational-base-en",
+      "conclusion": "这个量词要求每个合格底数的实数和都无理，正整数底数的证明只给出分母等于一的子族。",
+      "definitions": "Chowla 使用自变量 x，Erdős 使用底数 t。在正有理区间上，取倒数在 0 < x < 1 与 t > 1 之间给出双射。",
+      "dependencies": "量词及有理数顺序来自 Mathlib。范围依据 Erdős 1988 年第 102 页的原句，固定 Formal Conjectures 主声明同样以 ℚ 量化。",
+      "hypotheses": "英文的 rational number 和严格不等式分别对应 ℚ 与 1 < t。既约分数 a/b 只需 a > b ≥ 1，互素性来自既约表示。",
+      "nonvacuity": "t = 2 和 t = 3/2 都满足前件，且分别给出整数与非整数底数的实例。每个合格底数都使各分母为正。",
+      "quantifiers": "外层只有一个对底数 t 的全称量词，论域是全部有理数。1 < t 是蕴涵前件，对每个满足前件的 t 都要求后件成立。",
+      "scope_and_credit": "Chowla 1947 年第 171 页提出 0 < |x| < 1 的有理参数猜想。Erdős 1988 年第 102 页将第一条级数的正参数部分重述为所有有理 t > 1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文「大于一」排除等于一。负底数、零与正但至多为一的底数均在本句范围之外。",
+      "clause": "rational-base-zh",
+      "conclusion": "「都是无理数」断言每个合格底数产生的共同和值无理。由于两和相等，只须在 Lean 对其中一个和断言 Irrational。",
+      "definitions": "中文里的「共同和」是两个分别收敛且相等的实数级数之值。Lean 以倒数幂级数的 tsum 表示这个值。",
+      "dependencies": "中文题面、假设与同版管理内容一致。两种数学写法的对应由几何展开和按正整数因子对分组给出。",
+      "hypotheses": "中文句内将门槛写成文字「大于一」，中文假设又给出公式 t∈ℚ 和 t>1。两处限定与 Lean 域及前件一致。",
+      "nonvacuity": "例如 t = 3/2 给出正首项 2，并有收敛的正项级数。由一般收敛估计可确定 Lean 的 tsum 是这个实数和。",
+      "quantifiers": "「对每个大于一的有理数」在全文中约束一个共同底数。两个级数的求和指标各自在正整数内独立绑定。",
+      "scope_and_credit": "中文保留 Chowla 的猜想归属，并沿 Erdős 第 102 页的正有理底数范围说明两种等价写法。1947 年的带正弦权级数另有定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 与 k 均从一开始，因此最小积为一。t = 1 时无法作几何展开，t 下降趋近一的情形仍逐个按 t > 1 处理。",
+      "clause": "lambert-identity",
+      "conclusion": "按 m = nk 汇集非负双级数，每个正整数 m 恰有 τ(m) 个有序正因子对。于是共同和值可用 Lean 的单个倒数幂 tsum 表示。",
+      "definitions": "设 q = 1/t，每项 1/(t^n−1) 等于 Chowla 的 q^n/(1−q^n)，再等于对 k ≥ 1 求和的 q^(nk)。同指标的倒数幂项与因子计数项一般不同。",
+      "dependencies": "使用几何级数、加权几何级数和非负级数换序。固定 Lean 的 Erdos1049.lambert_convergent 在模大于一的域上提供相同恒等式的形式化依据。",
+      "hypotheses": "0 < q < 1 使分母非零，并保证 0 < q^n/(1−q^n) ≤ q^n/(1−q)。又有 0 < τ(n)q^n ≤ nq^n，所以两边绝对收敛。",
+      "nonvacuity": "取 t = 2 时左侧首项为一而右侧首项为二分之一，说明此处依据确切的级数重排。每一边的总和都由收敛性确定。",
+      "quantifiers": "对任意固定实数 t > 1，两个级数都对所有正整数求和。几何展开多出的正整数指标 k 只用于恒等式的推导。",
+      "scope_and_credit": "恒等式见 Erdős 1988 年第 102 页，Chowla 1947 年的第一条级数经倒数代换逐项给出左边。该恒等式对实数 t > 1 成立，无理性猜想量化有理子域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "求和从 n = 1 起，n = 0 不属于 ℕ+。这样排除 t^0−1 恒等于零所产生的总化除法项。",
+      "clause": "summation-domain",
+      "conclusion": "该 tsum 取正整数项的通常实分析极限。Irrational 判断这个实数是否在有理数的实数嵌入像之外。",
+      "definitions": "(t : ℝ) 把有理底数嵌入实数，(1 : ℝ) 使商和级数值都处于实数域。ℕ+ 的元素是正自然数。",
+      "dependencies": "Mathlib 提供 ℕ+、自然数和有理数的强制转换、实数幂及实数 tsum。召回上游声明的 ∑' 正整数记号即固定目标中的 tsum。",
+      "hypotheses": "由 1 < t 可得实数嵌入后仍大于一。正整数指数使 (t : ℝ)^n − 1 始终为正，实数商给出通常的倒数项。",
+      "nonvacuity": "t > 1 时首项严格为正。以 q = 1/t 作几何比较可得倒数幂序列可求和，因此 tsum 取实际级数和。",
+      "quantifiers": "每个合格的有理底数 t 固定后，tsum 对类型 ℕ+ 的所有元素求和。向 ℕ 转型只服务于自然数指数。",
+      "scope_and_credit": "两种求和形式及正整数下标见 Erdős 印本第 102 页。本站冻结声明选择与 Chowla 第一条级数逐项对应的倒数幂形式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时正因子只有一，故 τ(1) = 1。n = 0 的因子计数问题不出现在两种求和索引中。",
+      "clause": "divisor-count",
+      "conclusion": "几何展开后按积 n 收集的系数正好为 τ(n)，这就把题面的因子计数写法对应到 Lean 的倒数幂写法。",
+      "definitions": "τ(n) 等于正整数中 n 的因子集合的基数，也等于 n 的有序正整数因子对数量，包含一和 n 各自对应的因子。",
+      "dependencies": "使用正因子与有序因子对的双射。固定上游 Erdos1049.lambert_series_eq_num_divisor_sum 的右边显式以 divisors.card 表示同一计数。",
+      "hypotheses": "n ≥ 1 使因子集合有限。t > 1 使 t^n 非零，τ(n) 乘以 q^n 可与 nq^n 作收敛比较。",
+      "nonvacuity": "n = 4 的正因子是一、二、四，三对有序因子产生 3q^4。这个例子核对了平方因子对只计一次。",
+      "quantifiers": "对每个正整数 n，τ(n) 计数所有整除 n 的正整数 d。每个 d 对应唯一的正整数商 n/d。",
+      "scope_and_credit": "Erdős 第 102 页把正因子个数写成 d(n)，冻结中英题面使用 τ(n)。Chowla 的第二条级数含正弦权，不能用本处 τ(n) 代替。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t = 1 即便在 Lean 中能形成总化的表达式，也无法提供反例。任何外部反例必须在 t > 1 且为有理数的域内。",
+      "clause": "irrationality-direction",
+      "conclusion": "P 是正向的全称无理性命题。证明 P 给出全部合格底数的结论，证明 ¬P 可给出一个合格底数的有理和值。",
+      "definitions": "Irrational 的对象是整个 tsum 的实数结果。无理性排除实数属于有理数的嵌入像，题面也只断言这一性质。",
+      "dependencies": "Mathlib 的 Irrational 用于与中文「无理数」及英文 irrational 对应。反例等价式使用经典逻辑及有理数对实数的强制转换。",
+      "hypotheses": "证明或否证中所用底数必须满足严格的 t > 1 且属于 ℚ。求和存在性对这一域已由几何比较保证。",
+      "nonvacuity": "正整数底数 t = 2 是已有正例，t = 3/2 同样符合前件但超出整数定理范围。两者的共同和均由收敛级数定义。",
+      "quantifiers": "任意合格底数都必须满足后件。取经典否定后等价于存在一个合格底数，以及一个有理数与该底数的实数级数和值相等。",
+      "scope_and_credit": "Erdős 1948 年证明整数底数范围。Bundschuh 与 Väänänen 1994 年定理 2 和 Will Cook 的固定结果分别有附加高度条件或整数限制。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "157998b5390f0c8f4a7c59443bb2635eea5e472032f572978470b323295c9536",
+  "repository": "lean4human/L4H-20261214-105534-9BAF-ChowlaRationalBaseLambertIrrationality",
+  "reviewer_operation": "site-review-D6x2LB_wvJSbFRTVOtG7qHNIf2-eAVMWQlnqVQOuI3w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Chowla 1947 年第 171 页的「It is not unlikely that f(x) and g(x) are irrational when x is a rational number different from 0」继承 |x| < 1。他当页说明无法证明 f，并对另一条带正弦权的 g 说明部分结果。Erdős 1988 年印本第 102 页在写出两种相等的级数并叙述整数定理后说「Chowla conjectured that the same holds for every rational t > 1.」倒数映射把 Chowla 第一条级数的正有理参数逐项对应到网站的倒数幂写法。展开几何级数后，按积重排给出右边的因子计数写法，两边均由几何比较绝对收敛。固定 Lean 因而完整表达该独立重述。P 与 ¬P 回答所有底数是否无理。负 x 和 g 分属原刊的其余范围，整数定理及有附加条件的结果不能确立全称命题。",
+  "source_digest": "800b11190cc245b9de632249d6d0256e08c716efd97b1af9e31ffac3ef6e5cf0",
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "160b9d8a924d33b693e33d76a12336456ece2aa824e0aeab99c11d2683fc11fe",
-      "source": {
-        "revision": "987557435fd6453f0bd3771f058a25ef1bff8ec5",
-        "path": "README.md",
-        "sha256": "800b11190cc245b9de632249d6d0256e08c716efd97b1af9e31ffac3ef6e5cf0",
-        "authors": [
-          "Sarvadaman Chowla"
-        ],
-        "locator": "Chowla (1947), p. 171, first series at positive rational arguments. Erdős (1988), print p. 102, the conjecture for rational bases greater than one. Erdős Problems, no. 1049.",
-        "prior_credit": "Sarvadaman Chowla proposed the conjecture in 1947. Paul Erdős proved the positive integer-base case in 1948 and restated the conjecture for rational bases greater than one in 1988. Peter Bundschuh and Keijo Väänänen give a sufficient condition for a range of rational bases in Theorem 2 of their 1994 paper. Will Cook formalized the integer-base case."
-      },
       "reading": {
         "en": {
           "statement": "Chowla conjectured that for every rational number $t>1$, the common value of the two convergent series\n\n$$\n\\sum_{n=1}^{\\infty}\\frac{1}{t^n-1}=\\sum_{n=1}^{\\infty}\\frac{\\tau(n)}{t^n}\n$$\n\nis irrational. Here $\\tau(n)$ is the number of positive divisors of $n$.",
@@ -35,7 +23,43 @@
           "title": "Chowla 的有理底数 Lambert 级数无理性猜想",
           "value": "证明可确立该级数在所有大于一的有理底数处的无理性。否证可给出这个范围内级数和为有理数的底数。原文的两种级数写法表示同一个实数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "t = 1 和 n = 0 均排除。任何固定的有理 t > 1 都符合条件，包括任意接近一的非整数底数。Chowla 原文排除 x = 0 和 |x| ≥ 1。",
+        "correspondence": {
+          "conclusion": "声明断言每个合格 t 的共同和值无理。验收方向是 P 或 ¬P，后者等价于有一个合格 t 的共同和值等于某个有理数的实数嵌入。",
+          "correspondence": "倒数给出正有理参数和底数之间的双射。几何展开再按积归并把倒数幂级数改写成因子计数级数。目标复现固定上游主声明的量词、前件、对象和方向。",
+          "definitions": "令 x = 1/t，则 x^n/(1−x^n) = 1/(t^n−1)。右侧因子计数写法由每个整数 m 的正因子对数 τ(m) 得到。Lean 采用实数倒数幂 tsum。",
+          "hypotheses": "t 属于 ℚ 且严格大于一。n 遍历从一开始的正整数。把 t 嵌入 ℝ 后，所有分母为正，两种实数级数都绝对收敛。",
+          "reviewer": "site-review-D6x2LB_wvJSbFRTVOtG7qHNIf2-eAVMWQlnqVQOuI3w",
+          "scope": "冻结目标完整覆盖 Erdős 的正有理底数重述。Chowla 的负自变量情形和带 sin(nπ/2) 权的 g 各有自己的范围。整数定理与附高度条件的结果只覆盖子域。",
+          "source_statement": "Chowla 1947 年第 171 页在 0 < |x| < 1 的有理参数上提出 f 和 g 的无理性。Erdős 1988 年第 102 页以两种等价写法重述其中 f 对每个有理底数 t > 1 的情形。"
+        },
+        "dependencies": "目标只导入 Mathlib。外部 Formal Conjectures 的固定主声明用于静态比对，其恒等式的收敛分支用于核对改写。整数外部适配器和原刊均只作为数学依据。",
+        "domains": "底数为 ℚ，求和索引为 ℕ+，强制转换后的指数为 ℕ，项与和值均为 ℝ。所有互素整数 a > b ≥ 1 表示的 a/b 都纳入。",
+        "evidence": {
+          "audit_sha256": "d719b15969e621741283c763e5479cf2e8e5103b6ea14f47f9ebe310572a97b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "157998b5390f0c8f4a7c59443bb2635eea5e472032f572978470b323295c9536"
+        },
+        "nonvacuity": "t = 2 与 t = 3/2 都属于该域。对于所有合格 t，几何比较保证实际收敛，首项 1/(t−1) 严格为正。",
+        "preparer": "site-publication-987557435fd6453f0bd3771f058a25ef1bff8ec5",
+        "reviewer": "site-review-D6x2LB_wvJSbFRTVOtG7qHNIf2-eAVMWQlnqVQOuI3w",
+        "source_sha256": "800b11190cc245b9de632249d6d0256e08c716efd97b1af9e31ffac3ef6e5cf0",
+        "target_digest": "160b9d8a924d33b693e33d76a12336456ece2aa824e0aeab99c11d2683fc11fe"
+      },
+      "source": {
+        "authors": [
+          "Sarvadaman Chowla"
+        ],
+        "locator": "Chowla (1947), p. 171, first series at positive rational arguments. Erdős (1988), print p. 102, the conjecture for rational bases greater than one. Erdős Problems, no. 1049.",
+        "path": "README.md",
+        "prior_credit": "Sarvadaman Chowla proposed the conjecture in 1947. Paul Erdős proved the positive integer-base case in 1948 and restated the conjecture for rational bases greater than one in 1988. Peter Bundschuh and Keijo Väänänen give a sufficient condition for a range of rational bases in Theorem 2 of their 1994 paper. Will Cook formalized the integer-base case.",
+        "revision": "987557435fd6453f0bd3771f058a25ef1bff8ec5",
+        "sha256": "800b11190cc245b9de632249d6d0256e08c716efd97b1af9e31ffac3ef6e5cf0"
+      },
+      "state": "ready",
+      "target_digest": "160b9d8a924d33b693e33d76a12336456ece2aa824e0aeab99c11d2683fc11fe"
     }
   }
 }

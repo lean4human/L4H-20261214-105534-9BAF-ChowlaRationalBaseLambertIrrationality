@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-105534-9BAF-ChowlaRationalBaseLambertIrrationality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "160b9d8a924d33b693e33d76a12336456ece2aa824e0aeab99c11d2683fc11fe",
+      "source": {
+        "revision": "717048f595ae36b1d3e178f1171d9a1a453ebe85",
+        "path": "README.md",
+        "sha256": "d949b600c1675d45a51294ce3cfaba782dbddd9d72d1c340c19532047f2b84db",
+        "authors": [
+          "Sarvadaman Chowla"
+        ],
+        "locator": "Chowla (1947), p. 171, first series at positive rational arguments. Erdős (1988), print p. 102, the conjecture for rational bases greater than one. Erdős Problems, no. 1049.",
+        "prior_credit": "Sarvadaman Chowla proposed the conjecture in 1947. Paul Erdős proved the positive integer-base case in 1948 and restated the conjecture for rational bases greater than one in 1988. Peter Bundschuh and Keijo Väänänen give a sufficient condition for a range of rational bases in Theorem 2 of their 1994 paper. Will Cook formalized the integer-base case."
+      },
+      "reading": {
+        "en": {
+          "statement": "Chowla conjectured that for every rational number $t>1$, the common value of the two convergent series\n\n$$\n\\sum_{n=1}^{\\infty}\\frac{1}{t^n-1}=\\sum_{n=1}^{\\infty}\\frac{\\tau(n)}{t^n}\n$$\n\nis irrational. Here $\\tau(n)$ is the number of positive divisors of $n$.",
+          "title": "Chowla’s conjecture on the irrationality of Lambert series at rational bases",
+          "value": "A proof would establish irrationality at every rational base greater than one. A disproof would give a rational value at a base in this range. The two series in the source describe the same real number."
+        },
+        "zh": {
+          "statement": "Chowla 猜想，对每个大于一的有理数 $t$，下面两个收敛级数的共同和都是无理数。\n\n$$\n\\sum_{n=1}^{\\infty}\\frac{1}{t^n-1}=\\sum_{n=1}^{\\infty}\\frac{\\tau(n)}{t^n}\n$$\n\n其中 $\\tau(n)$ 表示 $n$ 的正因子个数。",
+          "title": "Chowla 的有理底数 Lambert 级数无理性猜想",
+          "value": "证明可确立该级数在所有大于一的有理底数处的无理性。否证可给出这个范围内级数和为有理数的底数。原文的两种级数写法表示同一个实数。"
+        }
+      }
+    }
+  }
 }
